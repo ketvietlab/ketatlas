@@ -40,7 +40,15 @@ The deliverable is a `<name>.ketatlas/` bundle containing JSON/schema, documenta
 
 The agent should infer routine details and record assumptions. Provide an exact list when “all screens” means a defined inventory, so missing coverage can be checked against a source.
 
-Before it creates or edits visual screens, the skill asks the user to choose among Auto, Faifo Design, Carbon, GitHub Primer, Microsoft Fluent 2, no design system, or a custom repository URL or local path. A design system already named in the request counts as the answer. Auto uses Faifo Design ([public adapter profile for `@ketvietlab/design-system@0.1.44`](https://unpkg.com/@ketvietlab/design-system@0.1.44/dist/atlas/profile.json)). The agent inspects its actual tokens, components, assets, patterns, and framework, then renders with that framework instead of duplicating markup. An incorrect canonical component is fixed at its source before Atlas work continues.
+For visual screens, the agent follows the design system named in the brief or
+reuses the existing atlas or product styles. If the work needs a new visual
+direction and there is no existing style, the agent asks for a choice unless
+the brief delegates it. [Faifo Design](https://github.com/ketvietlab/faifo-design)
+is one option. Its standalone `faifo-design` package exports
+`faifo-design/atlas/profile.json` and provides `faifo-design-atlas`. The agent
+inspects the selected system's tokens, components, assets and patterns and renders
+them through the product's framework. Fix shared component defects at their
+source before relying on the component in Atlas.
 
 For several atlases in one workspace, the agent creates or reuses one shared framework module for screen presenters, design-system composition, fixture factories, route helpers, and styles. Individual bundles keep flow/state declarations and namespaced screen paths; they do not copy UI code from one another. Production routes and Atlas fixture routes call the same presenter so the mock and built product do not become two visual sources of truth.
 
@@ -56,7 +64,7 @@ Save this template as `mockup-brief.md`, fill in the relevant fields, and ask: *
 - Output directory:
 - Target platforms and viewport sizes:
 - Product content language:
-- Design system choice (Auto/Faifo Design/Carbon/Primer/Fluent 2/none/custom source):
+- Design system or established style to follow (name, source, or delegated choice):
 - Existing application/framework and reference files/URLs:
 - Requested flows and screen inventory:
 - Relevant loading, empty, validation, error, and recovery states:

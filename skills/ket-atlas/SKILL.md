@@ -22,23 +22,32 @@ A brief may be a chat message or a Markdown file; it is not another KetAtlas JSO
 
 ## Choose the design system
 
-Before scaffolding or editing visual screens, ask the user to choose a design system unless the current request already makes the choice explicit. Present these options in one concise prompt:
-
-1. **Auto (recommended)** — use Faifo Design ([public adapter profile for `@ketvietlab/design-system@0.1.44`](https://unpkg.com/@ketvietlab/design-system@0.1.44/dist/atlas/profile.json)).
-2. **Faifo Design** — select the same design system explicitly.
-3. **Carbon Design System**.
-4. **GitHub Primer**.
-5. **Microsoft Fluent 2**.
-6. **No design system** — create product-specific shared CSS without claiming conformance to a named system.
-7. **Custom source** — ask for a repository URL or local design-system path if it was not included with the selection.
-
-Do not start visual screen implementation until the user answers. If the user explicitly delegates the choice to the agent, treat that as **Auto**. This selection prompt is still required for an existing atlas; its documented/current system may be offered as the likely choice. A request that already names a system or supplies a design-system source counts as an answer and must not be asked again.
+Follow the user's design-system choice first. Otherwise, reuse the existing atlas's
+documented system or the project's UI kit and established styles. If neither exists
+and the mockup needs a visual direction, ask one concise question with options
+that fit the project. Options can include [Faifo Design](https://github.com/ketvietlab/faifo-design),
+another design system, or product-specific styles. If the user delegates the choice,
+choose a suitable direction and record it.
 
 Inspect the selected source, its usage documentation, tokens, components, icons, relevant product patterns, and implementation framework before mocking. Reuse its actual public components, assets, and composition patterns when available; do not merely imitate its color palette. Replace incompatible starter styling rather than layering multiple design systems. For one shared iOS/Android prototype, create one framework implementation with reusable presenters and states unless separate variants were requested.
 
 Prefer a local adapter descriptor with `schemaVersion: "ketatlas.design-system-adapter.v1"` when the selected design system provides one. Discover it from the user-supplied path, a repository `design-system.atlas.json`, or the package's documented `./atlas/profile.json` export. Read the descriptor before using its assets or commands; do not assume capabilities it does not declare. If there is no adapter, use the design system through its documented native framework interface and record that no reproducible adapter lock is available.
 
-For Faifo Design, prefer the descriptor exported at `@ketvietlab/design-system/atlas/profile.json` and its declared `ket-design-system-atlas` materializer. Read that descriptor for asset names, root attributes, slots, hooks, and state ownership instead of hard-coding them.
+For [Faifo Design](https://github.com/ketvietlab/faifo-design), use the
+`faifo-design/atlas/profile.json` export from the project's installed version and
+the profile's `faifo-design-atlas` materializer. If the product has no installed
+version and Faifo Design was selected, pin a released `faifo-design` version and
+read its profile, such as the [0.7.1 adapter profile](https://unpkg.com/faifo-design@0.7.1/dist/atlas/profile.json).
+The profile declares the assets, root attributes, slots and state ownership. For
+framework-native screens, keep rendering the real components in the product's
+framework.
+
+Use the Node.js version required by the selected package. After materialization,
+verify that the profile's lockfile exists and run its check command. For
+`faifo-design@0.7.1`, the symlinked npm executable can exit without writing files.
+Run the real bin target from the installed package with Node
+(`node <installed-faifo-design>/dist/atlas-cli.js materialize <atlas-directory>`
+and the corresponding `check` command).
 
 ## Use the product's native framework
 
